@@ -1,0 +1,143 @@
+#include <iostream>
+using namespace std;
+#define MAX 5
+
+class deque {
+  int a[MAX], front, rear, x;
+public:
+  deque() {
+    front = -1;
+    rear = -1;
+  }
+  void insert_f();
+  void insert_r();
+  void delete_f();
+  void delete_r();
+  void display();
+};
+
+void deque::insert_r() {
+  if (front == (rear + 1) % MAX) {
+    cout << "Queue is full\n";
+  } else {
+    cout << "Enter element to insert in end: ";
+    cin >> x;
+    if (rear == -1) { 
+      rear = 0;
+      front = 0;
+    } else {
+      rear = (rear + 1) % MAX; 
+    }
+    a[rear] = x;
+    cout << "Inserted " << x << " at the rear.\n";
+  }
+}
+
+void deque::delete_f() {
+  if (front == -1) {
+    cout << "Queue is empty\n";
+  } else {
+    x = a[front];
+    cout << "Deleted from front: " << x << "\n";
+    if (front == rear) { 
+      front = -1;
+      rear = -1;
+    } else {
+      front = (front + 1) % MAX; 
+    }
+  }
+}
+
+void deque::insert_f() {
+  if (front == (rear + 1) % MAX) {
+    cout << "Queue is full\n";
+  } else {
+    cout << "Enter element to insert in front: ";
+    cin >> x;
+    if (rear == -1) { 
+      front = 0;
+      rear = 0;
+    } else {
+      front = (front - 1 + MAX) % MAX;
+    }
+    a[front] = x;
+    cout << "Inserted " << x << " at the front.\n";
+  }
+}
+
+void deque::delete_r() {
+  if (front == -1) {
+    cout << "Queue is empty.\n";
+  } else {
+    x = a[rear];
+    cout << "Deleted from rear: " << x << "\n";
+    if (front == rear) { 
+      front = -1;
+      rear = -1;
+    } else {
+      rear = (rear - 1 + MAX) % MAX;
+    }
+  }
+}
+
+void deque::display() {
+  if (front == -1) {
+    cout << "Queue is empty\n";
+  } else {
+    cout << "Deque elements: ";
+    if (front <= rear) {
+      for (int i = front; i <= rear; i++) {
+        cout << a[i] << " ";
+      }
+    } else {
+      for (int i = front; i <= MAX - 1; i++) {
+        cout << a[i] << " ";
+      }
+      for (int i = 0; i <= rear; i++) {
+        cout << a[i] << " ";
+      }
+    }
+    cout << "\n";
+  }
+}
+
+int main() {
+    deque dq;
+    int choice;
+
+    do {
+        cout << "1. Insert at Front\n";
+        cout << "2. Insert at Rear\n";
+        cout << "3. Delete from Front\n";
+        cout << "4. Delete from Rear\n";
+        cout << "5. Display Deque\n";
+        cout << "6. Exit\n";
+        cout << "Enter your choice (1-6): ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                dq.insert_f();
+                break;
+            case 2:
+                dq.insert_r();
+                break;
+            case 3:
+                dq.delete_f();
+                break;
+            case 4:
+                dq.delete_r();
+                break;
+            case 5:
+                dq.display();
+                break;
+            case 6:
+                cout << "Exiting program...\n";
+                break;
+            default:
+                cout << "Invalid choice! Please select a number between 1 and 6.\n";
+        }
+    } while (choice != 6);
+
+    return 0;
+}
