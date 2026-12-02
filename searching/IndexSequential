@@ -1,0 +1,64 @@
+#include<iostream>
+#define MAX 6
+#define step 3
+#define size ((MAX + step - 1)/step)
+using namespace std;
+
+void search(int arr[], int k){
+  int ele[size], indices[size];
+  int i, f=0, ind=0, s=0, e=MAX;
+
+  for(i=0; i<MAX; i+=step){
+    ele[ind] = arr[i];
+    indices[ind] = i;
+    ind++;
+  }
+
+  if(k<ele[0]){
+    cout<<"Element not found"<<endl;
+    return;
+  }
+  else{
+    for(i=1; i<ind; i++){
+      if(k<ele[i]){
+        s = indices[i-1];
+        e = MAX;
+        break;
+      }
+    }
+  }
+
+  if(i==ind){
+    s = indices[ind-1];
+    e = MAX;
+  }
+
+  for(i=s; i<e; i++){
+    if(k == arr[i]){
+      f = 1;
+      cout<<"Element found at index = "<<i<<endl;
+      break;
+    }
+  }
+
+  if(f==0){
+    cout<<"Element not found"<<endl;
+  }
+}
+
+int main(){
+  int a[MAX];
+  int target;
+
+  for(int i=0; i<MAX; i++){
+    cout<<"enter element in sorted form: ";
+    cin>>a[i];
+  }
+
+  cout<<"Enter element to find: ";
+  cin>>target;
+
+  search(a, target);
+
+  return 0;
+}
