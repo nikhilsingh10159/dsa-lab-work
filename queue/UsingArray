@@ -1,0 +1,90 @@
+#include<iostream>
+using namespace std;
+#define MAX 5
+
+class queue{
+  int a[MAX],front,rear;
+  int e;
+  public:
+    queue(){
+      front = -1;
+      rear = -1;
+    }
+    void insert();
+    void delete_e();
+    void display();
+};
+
+void queue::insert(){
+  if(rear == MAX-1){
+    cout<<"Queue is overflow."<<'\n';
+  }
+  else{
+    cout<<"Enter element to insert: ";
+    cin>>e;
+    if(rear == -1){
+      rear = 0;
+      front = 0;
+    }
+    else{
+      rear++;
+    }
+    a[rear] = e;
+  }
+}
+
+void queue::delete_e(){
+  if(front == -1){
+    cout<<"Queue is underflow."<<'\n';
+  }
+  else{
+    int d = a[front];
+    if(front == rear){
+      front = -1;
+      rear = -1;
+    }
+    else{
+      front++;
+    }
+    cout<<d<<" removed.\n";
+  }
+}
+
+void queue::display(){
+  if(front == -1){
+    cout<<"Queue is empty."<<'\n';
+  }
+  else{
+    for(int i = front; i<=rear; i++){
+      cout<<a[i]<<" ";
+    }
+    cout<<'\n';
+  }
+}
+
+int main(){
+  queue q;
+  int choice;
+  char c;
+  do{
+    cout<<"1.insert\n2.delete\n3.display\n";
+    cout<<"Enter your choice: ";
+    cin>>choice;
+    switch(choice){
+      case 1:
+        q.insert();
+        break;
+      case 2:
+        q.delete_e();
+        break;
+      case 3:
+        q.display();
+        break;
+      default:
+        cout<<"Invalid choice\n";
+    }
+    cout<<"do you want to continue? y/Y: ";
+    cin>>c;
+  }while(c=='y' || c=='Y');
+  return 0;
+}
