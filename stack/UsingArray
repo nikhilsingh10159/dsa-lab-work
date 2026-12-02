@@ -1,0 +1,73 @@
+#include<iostream>
+using namespace std;
+#define MAX 6
+
+class stack{
+  int top, arr[MAX],value;
+  public:
+    stack(){
+      top = -1;
+    }
+    void push();
+    void pop();
+    void display();
+};
+
+void stack::push(){
+  if(top==MAX-1){
+    cout<<"STACK OVERFLOW"<<endl;
+  }
+  else{
+    cout<<"Enter element to push: ";
+    cin>>value;
+    top+=1;
+    arr[top]=value;
+  }
+}
+
+void stack::pop(){
+  if(top==-1){
+    cout<<"STACK UNDERFLOW"<<endl;
+  }
+  else{
+    cout<<"Element deleted = "<<arr[top]<<endl;
+    top-=1;
+  }
+}
+
+void stack::display(){
+  if(top==-1){
+    cout<<"STACK IS EMPTY"<<endl;
+  }
+  else{
+    for(int i = top; i>=0; i--){
+      cout<<arr[i]<<" ";
+    }
+    cout<<endl;
+  }
+}
+
+int main(){
+  int ch;
+  char c;
+  stack s;
+  do{
+    cout<<"1.Push\n2.Pop\n3.Display\n";
+    cout<<"Enter choice: ";
+    cin>>ch;
+    switch(ch){
+      case 1:
+        s.push();
+        break;
+      case 2:
+        s.pop();
+        break;
+      case 3:
+        s.display();
+        break;
+    }
+    cout<<"Do you want to continue? Y/y: ";
+    cin>>c;
+  }while(c=='y' || c=='Y');
+  return 0;
+}
