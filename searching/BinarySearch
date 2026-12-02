@@ -1,0 +1,42 @@
+#include<iostream>
+using namespace std;
+#define MAX 6
+
+int  binary_search(int arr[MAX], int ll, int ul){
+    int target,mid;
+    cout<<"Enter element to search: ";
+    cin>>target;
+    while(ll <= ul){
+        mid = (ll+ul)/2;
+        if(arr[mid] == target){
+            return mid;
+        }
+        else if(arr[mid] < target){
+            ll = mid+1;
+        }
+        else{
+            ul = mid-1;
+        }
+    }
+    return -1;
+   
+}
+
+int main(){
+    int arr[MAX], ll = 0, ul = MAX-1;
+    cout<<"Enter array elements in sorted order:\n";
+    for(int i=0; i<MAX; i++){
+        cin>>arr[i];
+    }
+
+    int result = binary_search(arr, ll, ul);
+
+    if(result != -1){
+         cout<<"Element found at index: "<<result;
+    }
+    else{
+         cout<<"Element not found.";
+    }
+
+    return 0;
+}
