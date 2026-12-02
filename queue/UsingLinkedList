@@ -1,0 +1,99 @@
+  #include<iostream>
+using namespace std;
+
+struct Node{
+  int data;
+  Node* next;
+};
+
+class Queue{
+  Node *front,*rear;
+  public:
+    Queue(){
+      front = NULL;
+      rear = NULL;
+    }
+    void insert();
+    void display();
+    void delete_e();
+};
+
+void Queue::insert(){
+  Node *nn;
+  char c;
+  do{
+    nn = new Node;
+    cout << "Enter data: ";
+    cin >> nn->data;
+    nn->next = NULL;
+    if( front == NULL ){
+      front = nn;
+    }
+    else{
+      rear->next = nn;
+    }
+    rear = nn;
+    cout << "Enter more data? y/Y: ";
+    cin >> c;
+  }while( c=='y' || c=='Y' );
+}
+
+void Queue::delete_e(){
+  if( front == NULL ){
+    cout << "Queue is Empty.";
+  }
+  else{
+    int x = front->data;
+    Node *t = front;
+    if( front == rear ){
+      front = NULL;
+      rear = NULL;
+      delete t;
+    }
+    else{
+      front = front->next;
+      delete t;
+    }
+    cout << "Element deleted " << x << endl;
+  }
+}
+
+void Queue::display(){
+  if( front == NULL ){
+    cout << "Queue is empty." << endl;
+  }
+  else{
+    for( Node *t = front; t!=NULL; t = t->next ){
+      cout << t->data << " ";
+    }
+    cout << endl;
+  }
+}
+
+int main(){
+  Queue q;
+  int choice;
+  char c;
+  do{
+    cout << "1.insert\n2.delete\n3.display" << endl;
+    cout << "Enter your choice: ";
+    cin >> choice;
+    switch( choice ){
+      case 1:
+        q.insert();
+        break;
+      case 2:
+        q.delete_e();
+        break;
+      case 3:
+        q.display();
+        break;
+      default:
+        cout << "Invalid choice\n";
+    }
+    cout << "do you want to continue? y/Y: ";
+    cin >> c;
+  
+  } while( c=='y' || c=='Y' );
+  return 0;
+}
