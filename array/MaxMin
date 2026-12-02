@@ -1,0 +1,47 @@
+#include <iostream>
+using namespace std;
+
+void findMinMax(int arr[], int size) {
+    if (size <= 0) {
+        cout << "Array is empty!" << endl;
+        return;
+    }
+    int minElement = arr[0];
+    int maxElement = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < minElement) {
+            minElement = arr[i]; 
+        }
+        if (arr[i] > maxElement) {
+            maxElement = arr[i]; 
+        }
+    }
+    cout << "Smallest element: " << minElement << endl;
+    cout << "Largest element: " << maxElement << endl;
+}
+
+void printArray(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    int size;
+    cout<<"Enter number of elements: ";
+    cin>>size;
+    int arr[size];
+
+    for(int i=0; i<size; i++){
+        cout<<"Enter element: ";
+        cin>>arr[i];
+    }
+
+    cout << "Array: ";
+    printArray(arr, size);
+
+    findMinMax(arr, size);
+
+    return 0;
+}
