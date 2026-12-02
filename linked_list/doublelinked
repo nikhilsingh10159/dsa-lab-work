@@ -1,0 +1,228 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+    Node* prev;
+};
+
+class Double_ll {
+    Node* start;
+public:
+    Double_ll() {
+        start = NULL;
+    }
+    ~Double_ll();
+    void create();
+    void insert(int p, int v);
+    void display();
+    void delete_e(int x);
+    void reverse();
+    void revdisplay();
+};
+
+Double_ll::~Double_ll() {
+    Node* temp = start;
+    while (temp != NULL) {
+        Node* nextNode = temp->next;
+        delete temp;
+        temp = nextNode;
+    }
+}
+
+void Double_ll::create() {
+    Node* nn;
+    char c;
+    do {
+        nn = new Node;
+        cout << "Enter data: ";
+        cin >> nn->data;
+        nn->next = NULL;
+        nn->prev = NULL;
+        if (start == NULL) {
+            start = nn;
+        } else {
+            Node* temp = start;
+            while (temp->next != NULL) {
+                temp = temp->next;
+            }
+            temp->next = nn;
+            nn->prev = temp;
+        }
+        cout << "Want to continue? (y/Y): ";
+        cin >> c;
+    } while (c == 'y' || c == 'Y');
+}
+
+void Double_ll::insert(int p, int v) {
+    if (p < 1) {
+        cout << "Invalid Position" << endl;
+        return;
+    }
+
+    Node* nn = new Node;
+    nn->data = v;
+    nn->next = NULL;
+    nn->prev = NULL;
+
+    if (p == 1) {
+        nn->next = start;
+        if (start != NULL) {
+            start->prev = nn;
+        }
+        start = nn;
+        return;
+    }
+
+    Node* temp = start;
+    int i = 1;
+    while (temp != NULL && i < p - 1) {
+        temp = temp->next;
+        i++;
+    }
+
+    if (temp == NULL) {
+        cout << "Invalid position" << endl;
+        delete nn;
+        return;
+    }
+
+    nn->next = temp->next;
+    nn->prev = temp;
+
+    if (temp->next != NULL) {
+        temp->next->prev = nn;
+    }
+    temp->next = nn;
+}
+
+void Double_ll::display() {
+    if (start == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+
+    Node* t = start;
+    while (t != NULL) {
+        cout << t->data << " ";
+        t = t->next;
+    }
+    cout << endl;
+}
+
+void Double_ll::delete_e(int x) {
+    if (start == NULL) {
+        cout << "List is empty" << endl;
+        return;
+    }
+
+    Node* temp = start;
+    while (temp != NULL && temp->data != x) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        cout << "Element not found" << endl;
+        return;
+    }
+
+    if (temp == start) {
+        start = temp->next;
+        if (start != NULL) {
+            start->prev = NULL;
+        }
+    } else {
+        temp->prev->next = temp->next;
+        if (temp->next != NULL) {
+            temp->next->prev = temp->prev;
+        }
+    }
+
+    delete temp;
+    cout << "Element deleted" << endl;
+}
+
+void Double_ll::reverse() {
+    if (start == NULL) {
+        cout << "List is empty." << endl;
+        return;
+    }
+
+    Node* on = start;
+    Node* newHead = NULL;
+
+    while (on != NULL) {
+        Node* nextNode = on->next;
+        on->next = on->prev;
+        on->prev = nextNode;
+        newHead = on;
+        on = nextNode;
+    }
+
+    start = newHead;
+    cout << "List reversed." << endl;
+}
+
+void Double_ll::revdisplay() {
+    Node* temp = start;
+    if (temp == NULL) {
+        cout << "Empty list" << endl;
+    } else {
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        cout << "List in reverse: ";
+        while (temp != NULL) {
+            cout << temp->data << " ";
+            temp = temp->prev;
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    Double_ll l;
+    int choice;
+    char ch;
+    do {
+        cout << "1.Create\n2.Insert\n3.Display\n4.Delete\n5.Reverse\n6.ReverseDisplay\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+        switch (choice) {
+            case 1:
+                l.create();
+                break;
+            case 2: {
+                int p, v;
+                cout << "Enter position: ";
+                cin >> p;
+                cout << "Enter value: ";
+                cin >> v;
+                l.insert(p, v);
+                break;
+            }
+            case 3:
+                l.display();
+                break;
+            case 4: {
+                int x;
+                cout << "Enter element to delete: ";
+                cin >> x;
+                l.delete_e(x);
+                break;
+            }
+            case 5:
+                l.reverse();
+                break;
+            case 6:
+                l.revdisplay();
+                break;
+            default:
+                cout << "INVALID DATA!\n";
+        }
+        cout << "Want to continue? y/Y: ";
+        cin >> ch;
+    } while (ch == 'y' || ch == 'Y');
+    return 0;
+}
