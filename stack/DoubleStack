@@ -1,0 +1,121 @@
+#include<iostream>
+#define MAX 6
+using namespace std;
+
+class D_stack{
+  int top1, top2, x;
+  int a[MAX];
+  public:
+    D_stack(){
+      top1 = -1;
+      top2 = MAX;
+    }
+    void display1();
+    void display2();
+    void push1();
+    void push2();
+    void pop1();
+    void pop2();
+};
+
+void D_stack :: push1(){
+  if(top1+1 == top2){
+    cout<<"Stack1 overflow";
+  }
+  else{
+    cout << "Enter data: ";
+    cin >> x;
+    top1 ++;
+    a[top1] = x;
+  }
+}
+
+void D_stack :: push2(){
+  if(top2 == top1+1){
+    cout<<"Stack2 overflow";
+  }
+  else{
+    cout<<"Enter data: ";
+    cin>>x;
+    top2--;
+    a[top2] = x;
+  }
+}
+
+void D_stack :: pop1(){
+  if(top1 == -1){
+    cout<<"Stack underflow";
+  }
+  else{
+    x = a[top1];
+    top1--;
+    cout<<x<<" removed";
+  }
+}
+
+void D_stack :: pop2(){
+  if(top2 == MAX){
+    cout<<"Stack underflow";
+  }
+  else{
+    x = a[top2];
+    top2++;
+    cout<<x<<" removed";
+  }
+}
+
+void D_stack :: display1(){
+  if(top1 == -1){
+    cout<<"Stack1 is empty.";
+  }
+  else{
+    for(int i=top1; i>=0; i--){
+      cout<<a[i]<<" ";
+    }
+  }
+}
+ void D_stack :: display2(){
+  if(top2 == MAX){
+    cout<<"Stack2 is empty.";
+  }
+  else{
+    for(int i=top2; i<MAX; i++){
+      cout<<a[i]<<" ";
+    }
+  }
+}
+
+int main(){
+  D_stack s;
+  int choice;
+  char c;
+
+  do{
+    cout<<"1.display stack1. 2.push element in stack1. 3.pop element from stack1."<<endl;
+    cout<<"4.display stack2. 5.push element in stack2. 6.pop element from stack2."<<endl;
+    cin >> choice;
+    switch(choice){
+      case 1:
+        s.display1();
+        break;
+      case 2:
+        s.push1();
+        break;
+      case 3:
+        s.pop1();
+        break;
+      case 4:
+        s.display2();
+        break;
+      case 5:
+        s.push2();
+        break;
+      case 6:
+        s.pop2();
+        break;
+    }
+    cout<<"You want to continue ? y/Y: ";
+    cin>>c;
+  }while(c=='y'||c=='Y');
+}
+
