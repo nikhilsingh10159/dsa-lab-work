@@ -1,0 +1,101 @@
+#include <iostream>
+using namespace std; 
+#define MAX 5
+
+struct Element {
+  int d, p, o;
+};
+
+class Pq {
+  Element e[MAX];
+  int front, rear;
+public:
+  Pq() {
+    front = -1;
+    rear = -1;
+  }
+  void insert();
+  void delete_e();
+  void display();
+};
+
+void Pq::insert() {
+  if (rear == MAX - 1) {
+    cout << "Queue is full.\n";
+  }
+  else{
+    int x, y, z;
+    cout << "Enter data, priority and order: ";
+    cin>>x>>y>>z;
+    e[rear].d = x;
+    e[rear].p = y;
+    e[rear].o = z;
+    
+    int i = rear;
+    Element t = e[rear]; 
+    
+    
+    while (i > front && (e[i - 1].p > t.p || ((e[i - 1].p == t.p) && e[i - 1].o > t.o))) {
+      e[i] = e[i - 1];
+      i--;
+    }
+    e[i] = t; 
+  } 
+}
+
+void Pq::delete_e(){
+  if (front == -1) {
+    cout << "Queue is empty.\n";
+  } 
+  else {
+    Element t2 = e[front]; 
+    if (front == rear) {
+      front = -1;
+      rear = -1;
+    } 
+    else {
+      front++;
+    }
+    cout << t2.d << " Deleted\n";
+  }
+}
+
+void Pq::display() {
+  if (front == -1) {
+    cout << "Queue is empty\n";
+  } 
+  else {
+    for (int j = front; j <= rear; j++) { 
+      cout << "[D:" << e[j].d << " P:" << e[j].p << " O:" << e[j].o << "] "; 
+    }
+    cout << "\n";
+  }
+}
+
+int main() {
+  Pq q; 
+  int choice;
+  char c;
+  do {
+    cout << "\n1.insert\n2.delete\n3.display\n";
+    cout << "Enter your choice: ";
+    cin >> choice;
+    switch (choice) {
+      case 1:
+        q.insert();
+        break;
+      case 2:
+        q.delete_e();
+        break;
+      case 3:
+        q.display();
+        break;
+      default:
+        cout << "Invalid choice\n";
+    }
+    cout << "Do you want to continue? y/Y: ";
+    cin >> c;
+  } while (c == 'y' || c == 'Y');
+  
+  return 0;
+}
