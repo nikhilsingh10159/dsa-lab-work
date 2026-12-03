@@ -1,0 +1,36 @@
+#include<iostream>
+#define max 8
+using namespace std;
+
+void bubble_sort(int a[max]);
+
+int main(){
+  int arr[max];
+ 
+  for(int i=0; i<max; i++){
+    cout<<"Enter elements: ";
+    cin>>arr[i];
+  }
+  cout<<"Array before sorting:"<<endl;
+  for(int j=0; j<max; j++){
+    cout<<arr[j]<<", ";
+  }
+  bubble_sort(arr);
+  cout<<"\nArray after sorting: "<<endl;
+  for(int k=0; k<max; k++){
+    cout<<arr[k]<<", ";
+  }
+  return 0;
+}
+
+void insertion_sort(int a[max]){
+  for(int i=1; i<max; i++){
+    int temp = a[i];
+    int j = i-1;
+    while(j>=0 && a[j]>temp){
+      a[j+1] = a[j];
+      j = j-1;
+    }
+    a[j+1] = temp;
+  }
+}
