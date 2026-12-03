@@ -1,0 +1,51 @@
+
+#include<iostream>
+using namespace std;
+
+int partition_fun(int a[], int ll, int ul){
+    int pe = a[ll];
+    int s = ll;
+    int e = ul;
+    int t;
+    while(s < e){
+        while(s <= ul && a[s] <= pe){
+            s++;
+        }
+        while(a[e] > pe){
+            e--;
+        }
+        if(s < e){
+            t = a[s];
+            a[s] = a[e];
+            a[e] = t;
+        }
+    }
+    t = a[ll];
+    a[ll] = a[e];
+    a[e] = t; 
+    return e;
+}
+void quick_sort(int a[], int ll, int ul){
+    if(ll < ul){
+        int loc = partition_fun(a, ll, ul);
+        quick_sort(a, ll, loc - 1);
+        quick_sort(a, loc + 1, ul);
+    }
+}
+int main(){
+    int a[] = {1, 43, 76, 23, 54, 73, 87};
+    int ll = 0;
+    int ul = 6;
+    cout << "Before sorting:\n";
+    for(int i = 0; i < sizeof(a)/sizeof(a[0]); i++){
+        cout << a[i] << " ";
+    }
+    cout << endl;
+    quick_sort(a, ll, ul);
+    cout << "After sorting:\n";
+    for(int i = 0; i < sizeof(a)/sizeof(a[0]); i++){
+        cout << a[i] << " ";
+    }
+    cout << endl;
+    return 0;
+}
