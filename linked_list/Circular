@@ -1,0 +1,206 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    Node *next;
+    int data;
+};
+
+class Circ {
+    Node *start;
+
+public:
+    Circ() {
+        start = NULL;
+    }
+    void create();
+    void insert(int p, int v);
+    void delete_e();
+    void display();
+};
+
+void Circ::create() {
+    Node *last = start;
+    if (last != NULL) {
+        while (last->next != start) {
+            last = last->next;
+        }
+    }
+
+    char c;
+    do {
+        Node *nn = new Node;
+        cout << "Enter data: ";
+        cin >> nn->data;
+
+        if (start == NULL) {
+            start = nn;
+            nn->next = start;
+            last = nn;
+        } else {
+            nn->next = start;
+            last->next = nn;
+            last = nn;
+        }
+
+        cout << "Add more? (y/Y): ";
+        cin >> c;
+    } while (c == 'y' || c == 'Y');
+}
+
+void Circ::insert(int p, int v) {
+    if (p < 1) {
+        cout << "Invalid position.\n";
+        return;
+    }
+
+    Node *nn = new Node;
+    nn->data = v;
+    nn->next = NULL;
+
+    if (start == NULL) {
+        if (p == 1) {
+            start = nn;
+            nn->next = start;
+            cout << "Inserted " << v << " at position 1.\n";
+        } else {
+            cout << "List is empty. You can only insert at position 1.\n";
+            delete nn;
+        }
+        return;
+    }
+
+    if (p == 1) {
+        Node *last = start;
+        while (last->next != start) {
+            last = last->next;
+        }
+        nn->next = start;
+        last->next = nn;
+        start = nn;
+        cout << "Inserted " << v << " at position 1.\n";
+        return;
+    }
+
+    Node *temp = start;
+    int count = 1;
+    while (count < p - 1 && temp->next != start) {
+        temp = temp->next;
+        count++;
+    }
+
+    if (count < p - 1) {
+        cout << "Position out of bounds.\n";
+        delete nn;
+        return;
+    }
+
+    nn->next = temp->next;
+    temp->next = nn;
+    cout << "Inserted " << v << " at position " << p << ".\n";
+}
+
+void Circ::delete_e() {
+    if (start == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+
+    int num;
+    cout << "Enter number to delete: ";
+    cin >> num;
+
+    // Case 1: Only one node in the list
+    if (start->data == num && start->next == start) {
+        delete start;
+        start = NULL;
+        cout << num << " deleted.\n";
+        return;
+    }
+
+    Node *curr = start;
+
+    if (start->data == num) {
+        Node *last = start;
+        while (last->next != start) {
+            last = last->next;
+        }
+        start = start->next;
+        last->next = start;
+        delete curr;
+        cout << num << " deleted.\n";
+        return;
+    }
+
+    Node *prev = start;
+    curr = start->next;
+    while (curr != start) {
+        if (curr->data == num) {
+            prev->next = curr->next;
+            delete curr;
+            cout << num << " deleted.\n";
+            return;
+        }
+        prev = curr;
+        curr = curr->next;
+    }
+
+    cout << "Element " << num << " not found.\n";
+}
+
+void Circ::display() {
+    if (start == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+
+    Node *temp = start;
+    cout << "List: ";
+    do {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    } while (temp != start);
+    cout << "(back to " << start->data << ")\n";
+}
+
+int main() {
+    Circ list;
+    int choice, pos, val;
+
+    do {
+        cout << "\n--- Circular Linked List Menu ---\n";
+        cout << "1. Create / Append Nodes\n";
+        cout << "2. Insert at Position\n";
+        cout << "3. Delete Element\n";
+        cout << "4. Display List\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                list.create();
+                break;
+            case 2:
+                cout << "Enter position (1-based): ";
+                cin >> pos;
+                cout << "Enter value: ";
+                cin >> val;
+                list.insert(pos, val);
+                break;
+            case 3:
+                list.delete_e();
+                break;
+            case 4:
+                list.display();
+                break;
+            case 5:
+                cout << "Exiting program.\n";
+                break;
+            default:
+                cout << "Invalid choice. Please try again.\n";
+        }
+    } while (choice != 5);
+
+    return 0;
+}
